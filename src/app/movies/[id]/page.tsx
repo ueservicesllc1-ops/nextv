@@ -2,10 +2,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import { requireAuth } from '@/lib/auth';
-import { VideoPlayer } from '@/components/VideoPlayer';
+import { FeaturedMovie } from '@/components/FeaturedMovie';
+import { Navbar } from '@/components/Navbar';
 
 export default async function MovieDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireAuth();
+  const session = await requireAuth();
   const { id } = await params;
 
   const movie = await prisma.movie.findUnique({
@@ -16,35 +17,35 @@ export default async function MovieDetailPage({ params }: { params: Promise<{ id
   if (!movie) notFound();
 
   return (
-    <main className='mx-auto w-full max-w-6xl px-6 py-8'>
-      <Link href='/' className='mb-6 inline-flex text-sm text-zinc-400 hover:text-zinc-200'>
-        ? Volver al catalogo
-      </Link>
+    <div className='min-h-screen bg-zinc-950'>
+      <Navbar role={session.role} userName={session.name} />
+      <main className='mx-auto w-full max-w-[1400px] px-4 py-8 md:px-8'>
+        <Link href='/' className='mb-6 inline-flex text-sm text-zinc-400 hover:text-zinc-200'>
+          Volver al catalogo
+        </Link>
 
-      <section className='grid gap-8 lg:grid-cols-[300px_1fr]'>
-        <img src={movie.posterUrl} alt={movie.title} className='w-full rounded-xl border border-zinc-800 object-cover' />
+        <FeaturedMovie movie={movie} />
 
-        <div>
-          <h1 className='text-3xl font-bold'>{movie.title}</h1>
-          <p className='mt-2 text-sm text-zinc-400'>
-            {movie.year} • {movie.durationMin} min
-          </p>
-          <div className='mt-3 flex flex-wrap gap-2'>
-            {movie.genres.map(({ genre }) => (
-              <span key={genre.id} className='rounded-full bg-zinc-800 px-3 py-1 text-xs text-zinc-300'>
-                {genre.name}
-              </span>
-            ))}
+        <section className='grid gap-8 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 md:grid-cols-[260px_1fr] md:p-8'>
+          <img
+            src={movie.posterUrl}
+            alt={movie.title}
+            className='w-full rounded-xl border border-zinc-700 object-cover shadow-lg shadow-black/40'
+          />
+          <div>
+            <h2 className='text-2xl font-bold text-white md:text-3xl'>Sinopsis</h2>
+            <p className='mt-4 leading-relaxed text-zinc-200'>{movie.description}</p>
+            <div className='mt-5 flex flex-wrap gap-2'>
+              {movie.genres.map(({ genre }) => (
+                <span key={genre.id} className='rounded-full bg-zinc-800 px-3 py-1 text-xs text-zinc-300'>
+                  {genre.name}
+                </span>
+              ))}
+            </div>
           </div>
-          <p className='mt-6 leading-relaxed text-zinc-200'>{movie.description}</p>
-        </div>
-      </section>
-
-      <section className='mt-10'>
-        <h2 className='mb-3 text-xl font-semibold'>Reproducir</h2>
-        <VideoPlayer movieId={movie.id} />
-      </section>
-    </main>
+        </section>
+      </main>
+    </div>
   );
 }
 

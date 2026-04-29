@@ -7,26 +7,26 @@ function getEnv(name: string) {
   return value;
 }
 
-const r2 = new S3Client({
-  region: 'auto',
-  endpoint: getEnv('R2_ENDPOINT'),
-  forcePathStyle: true,
-  credentials: {
-    accessKeyId: getEnv('R2_ACCESS_KEY_ID'),
-    secretAccessKey: getEnv('R2_SECRET_ACCESS_KEY')
-  }
-});
-
-// Explicitly validate all required R2 vars at startup.
-getEnv('R2_ACCOUNT_ID');
+function createR2Client() {
+  return new S3Client({
+    region: 'auto',
+    endpoint: getEnv('R2_ENDPOINT'),
+    forcePathStyle: true,
+    credentials: {
+      accessKeyId: getEnv('R2_ACCESS_KEY_ID'),
+      secretAccessKey: getEnv('R2_SECRET_ACCESS_KEY')
+    }
+  });
+}
 
 export async function createSignedVideoUrl(videoKey: string) {
+  getEnv('R2_ACCOUNT_ID');
   const bucketName = getEnv('R2_BUCKET_NAME');
   const command = new GetObjectCommand({
     Bucket: bucketName,
     Key: videoKey
   });
 
-  return getSignedUrl(r2, command, { expiresIn: 60 * 60 });
+  return getSignedUrl(createR2Client(), command, { expiresIn: 60 * 60 });
 }
 

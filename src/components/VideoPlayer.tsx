@@ -4,9 +4,10 @@ import { useEffect, useState } from 'react';
 
 type VideoPlayerProps = {
   movieId: string;
+  className?: string;
 };
 
-export function VideoPlayer({ movieId }: VideoPlayerProps) {
+export function VideoPlayer({ movieId, className }: VideoPlayerProps) {
   const [src, setSrc] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -42,7 +43,7 @@ export function VideoPlayer({ movieId }: VideoPlayerProps) {
 
   return (
     <video
-      className='aspect-video w-full rounded-xl border border-zinc-800 bg-black'
+      className={className ?? 'aspect-video w-full rounded-xl border border-zinc-800 bg-black'}
       controls
       playsInline
       src={src}

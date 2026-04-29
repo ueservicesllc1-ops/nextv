@@ -11,12 +11,12 @@ export async function loginAction(formData: FormData) {
 
   const user = await prisma.user.findUnique({ where: { email } });
   if (!user) {
-    return { error: 'Credenciales invalidas' };
+    redirect('/login?error=1');
   }
 
   const ok = await bcrypt.compare(password, user.passwordHash);
   if (!ok) {
-    return { error: 'Credenciales invalidas' };
+    redirect('/login?error=1');
   }
 
   const token = await createSessionToken({
