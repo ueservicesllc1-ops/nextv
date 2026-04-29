@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-zinc-950 text-zinc-100;
+}
+
+input,
+select,
+textarea {
+  @apply rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-zinc-100 outline-none transition;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  @apply border-brand-500 shadow-glow;
+}
+
+button {
+  @apply transition;
+}
+
