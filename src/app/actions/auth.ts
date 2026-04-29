@@ -3,7 +3,7 @@
 import bcrypt from 'bcryptjs';
 import { redirect } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
-import { clearSessionCookie, createSessionToken, setSessionCookie } from '@/lib/auth';
+import { clearActiveProfileCookie, clearSessionCookie, createSessionToken, setSessionCookie } from '@/lib/auth';
 
 export async function loginAction(formData: FormData) {
   const email = String(formData.get('email') ?? '').trim().toLowerCase();
@@ -27,6 +27,7 @@ export async function loginAction(formData: FormData) {
   });
 
   await setSessionCookie(token);
+  await clearActiveProfileCookie();
   redirect('/');
 }
 

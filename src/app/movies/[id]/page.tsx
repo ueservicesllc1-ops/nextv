@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
-import { requireAuth } from '@/lib/auth';
+import { requireActiveProfile, requireAuth } from '@/lib/auth';
 import { FeaturedMovie } from '@/components/FeaturedMovie';
 import { Navbar } from '@/components/Navbar';
 
 export default async function MovieDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const session = await requireAuth();
+  const profile = await requireActiveProfile();
   const { id } = await params;
 
   const movie = await prisma.movie.findUnique({
@@ -18,7 +19,7 @@ export default async function MovieDetailPage({ params }: { params: Promise<{ id
 
   return (
     <div className='min-h-screen bg-zinc-950'>
-      <Navbar role={session.role} userName={session.name} />
+      <Navbar role={session.role} userName={session.name} profileName={profile.name} profileAvatar={profile.avatar} />
       <main className='mx-auto w-full max-w-[1400px] px-4 py-8 md:px-8'>
         <Link href='/' className='mb-6 inline-flex text-sm text-zinc-400 hover:text-zinc-200'>
           Volver al catalogo

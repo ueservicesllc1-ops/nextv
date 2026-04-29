@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma';
-import { requireAuth } from '@/lib/auth';
+import { requireActiveProfile, requireAuth } from '@/lib/auth';
 import { HeroBanner } from '@/components/HeroBanner';
 import { MovieCarousel } from '@/components/MovieCarousel';
 import { Navbar } from '@/components/Navbar';
@@ -10,6 +10,7 @@ type HomeProps = {
 
 export default async function HomePage({ searchParams }: HomeProps) {
   const session = await requireAuth();
+  const profile = await requireActiveProfile();
   const params = await searchParams;
 
   const q = params.q?.trim();
@@ -58,7 +59,13 @@ export default async function HomePage({ searchParams }: HomeProps) {
 
   return (
     <div className='min-h-screen bg-zinc-950'>
-      <Navbar role={session.role} userName={session.name} defaultQuery={q ?? ''} />
+      <Navbar
+        role={session.role}
+        userName={session.name}
+        profileName={profile.name}
+        profileAvatar={profile.avatar}
+        defaultQuery={q ?? ''}
+      />
 
       <main className='mx-auto w-full max-w-[1400px] px-4 pb-12 pt-6 md:px-8'>
         {featuredMovie && <HeroBanner movie={featuredMovie} />}

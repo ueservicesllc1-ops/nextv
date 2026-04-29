@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
-import { requireAuth } from '@/lib/auth';
+import { requireActiveProfile, requireAuth } from '@/lib/auth';
 import { VideoPlayer } from '@/components/VideoPlayer';
 
 export default async function MovieWatchPage({ params }: { params: Promise<{ id: string }> }) {
   await requireAuth();
+  await requireActiveProfile();
   const { id } = await params;
 
   const movie = await prisma.movie.findUnique({

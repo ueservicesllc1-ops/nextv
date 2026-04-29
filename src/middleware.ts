@@ -28,6 +28,13 @@ export async function middleware(request: NextRequest) {
 
   try {
     await jwtVerify(token, getSecret());
+    const needsProfile = !pathname.startsWith('/profiles');
+    const profileId = request.cookies.get('nexttv_profile')?.value;
+
+    if (needsProfile && !profileId) {
+      return NextResponse.redirect(new URL('/profiles', request.url));
+    }
+
     return NextResponse.next();
   } catch {
     return NextResponse.redirect(new URL('/login', request.url));
