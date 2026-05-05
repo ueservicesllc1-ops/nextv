@@ -44,3 +44,17 @@ button {
   background: rgba(255, 255, 255, 0.2);
 }
 
+.profile-tile {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.profile-tile:hover {
+  transform: scale(1.06);
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7);
+}
+

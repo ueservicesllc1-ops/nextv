@@ -43,12 +43,17 @@ model Genre {
 
 model Movie {
   id          String      @id @default(cuid())
+  tmdbId      Int?        @unique
   title       String
   description String
   year        Int
   durationMin Int
-  posterUrl   String
-  videoKey    String
+  posterUrl    String
+  videoKey     String?
+  videoKey360  String?
+  videoKey720  String?
+  videoKey1080 String?
+  isPublished  Boolean     @default(false)
   genres      MovieGenre[]
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt

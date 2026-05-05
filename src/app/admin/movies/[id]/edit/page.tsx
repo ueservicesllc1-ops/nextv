@@ -48,8 +48,14 @@ export default async function EditMoviePage({ params }: { params: Promise<{ id: 
           defaultValue={movie.genres.map((g) => g.genre.name).join(', ')}
           placeholder='Generos separados por coma'
         />
-        <input name='posterUrl' required defaultValue={movie.posterUrl} placeholder='URL del poster' />
-        <input name='videoKey' required defaultValue={movie.videoKey} placeholder='videoKey de R2' />
+        <div className='space-y-2'>
+          <label className='block text-xs text-zinc-400'>Poster (nuevo archivo opcional, se sube a R2)</label>
+          <input name='posterFile' type='file' accept='image/*' />
+          <input name='posterUrl' required defaultValue={movie.posterUrl} placeholder='URL del poster' />
+        </div>
+        <p className='text-xs text-zinc-500'>
+          Los videos no se editan aqui: para cambiar calidades usa de nuevo la pantalla de curar o sube una pelicula nueva.
+        </p>
 
         <button className='rounded-md bg-brand-600 px-4 py-2 text-sm font-medium hover:bg-brand-500'>
           Guardar cambios

@@ -9,8 +9,8 @@ export default async function MovieWatchPage({ params }: { params: Promise<{ id:
   await requireActiveProfile();
   const { id } = await params;
 
-  const movie = await prisma.movie.findUnique({
-    where: { id },
+  const movie = await prisma.movie.findFirst({
+    where: { id, isPublished: true },
     select: { id: true, title: true }
   });
 

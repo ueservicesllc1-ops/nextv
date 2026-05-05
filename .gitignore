@@ -1,5 +1,6 @@
 node_modules/
 .next/
+.tmp-hls/
 .env
 .env.local
 .DS_Store
@@ -7,3 +8,10 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
+# Capacitor / Android (artefactos de build; el proyecto `android/` sí se versiona)
+android/app/build/
+android/build/
+android/.gradle/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties

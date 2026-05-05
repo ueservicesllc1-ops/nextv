@@ -23,9 +23,12 @@ export default async function NewProfilePage() {
   }
 
   return (
-    <main className='min-h-screen bg-zinc-950 px-4 py-10'>
+    <main className='relative min-h-screen overflow-hidden bg-zinc-950 px-4 py-12'>
+      <div className='pointer-events-none absolute inset-0'>
+        <div className='absolute top-10 left-1/2 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-red-900/15 blur-3xl' />
+      </div>
       <div className='mx-auto max-w-xl text-center'>
-        <h1 className='text-3xl font-bold text-white'>Crear perfil</h1>
+        <h1 className='text-4xl font-semibold tracking-tight text-white'>Crear perfil</h1>
         <p className='mt-2 text-sm text-zinc-400'>Puedes crear hasta 4 perfiles por cuenta.</p>
       </div>
       <CreateProfileForm />

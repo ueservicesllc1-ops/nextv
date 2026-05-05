@@ -3,6 +3,7 @@ import { requireActiveProfile, requireAuth } from '@/lib/auth';
 import { HeroBanner } from '@/components/HeroBanner';
 import { MovieCarousel } from '@/components/MovieCarousel';
 import { Navbar } from '@/components/Navbar';
+import { resolvePosterUrl } from '@/lib/poster-url';
 
 type HomeProps = {
   searchParams: Promise<{ q?: string; genre?: string }>;
@@ -18,6 +19,7 @@ export default async function HomePage({ searchParams }: HomeProps) {
 
   const movies = await prisma.movie.findMany({
     where: {
+      isPublished: true,
       ...(q
         ? {
             title: {
@@ -47,13 +49,17 @@ export default async function HomePage({ searchParams }: HomeProps) {
     },
     orderBy: { createdAt: 'desc' }
   });
+  const moviesWithPoster = movies.map((movie) => ({
+    ...movie,
+    posterUrl: resolvePosterUrl(movie.posterUrl)
+  }));
 
-  const featuredMovie = movies[0] ?? null;
+  const featuredMovie = moviesWithPoster[0] ?? null;
 
   const byGenre = (slug: string) =>
-    movies.filter((movie) => movie.genres.some((genreRel) => genreRel.genre.slug === slug));
+    moviesWithPoster.filter((movie) => movie.genres.some((genreRel) => genreRel.genre.slug === slug));
 
-  const familyMovies = movies.filter((movie) =>
+  const familyMovies = moviesWithPoster.filter((movie) =>
     movie.genres.some((genreRel) => ['familia', 'family', 'aventura', 'animacion'].includes(genreRel.genre.slug))
   );
 
@@ -71,11 +77,11 @@ export default async function HomePage({ searchParams }: HomeProps) {
         {featuredMovie && <HeroBanner movie={featuredMovie} />}
 
         {q || genre ? (
-          <MovieCarousel title='Resultados de busqueda' movies={movies} />
+          <MovieCarousel title='Resultados de busqueda' movies={moviesWithPoster} />
         ) : (
           <>
-            <MovieCarousel title='Destacadas' movies={movies.slice(0, 12)} />
-            <MovieCarousel title='Recientes' movies={movies.slice(0, 14)} />
+            <MovieCarousel title='Destacadas' movies={moviesWithPoster.slice(0, 12)} />
+            <MovieCarousel title='Recientes' movies={moviesWithPoster.slice(0, 14)} />
             <MovieCarousel title='Accion' movies={byGenre('accion')} />
             <MovieCarousel title='Drama' movies={byGenre('drama')} />
             <MovieCarousel title='Comedia' movies={byGenre('comedia')} />
